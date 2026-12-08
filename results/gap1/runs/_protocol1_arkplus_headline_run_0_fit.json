@@ -1,0 +1,50 @@
+{
+ "model": "Ark+",
+ "run": "_protocol1_arkplus_headline_run_0",
+ "tier": "headline",
+ "seed": 13,
+ "classes": [
+  "Atelectasis",
+  "Cardiomegaly",
+  "Consolidation",
+  "Edema",
+  "Pleural Effusion"
+ ],
+ "n_val": 234,
+ "n_test": 33055,
+ "amp_dtype": "fp16",
+ "T": 1.6339859861699082,
+ "ECE_before": 0.010851912866326108,
+ "ECE_after": 0.07074768162813268,
+ "thresholds": {
+  "0.5 default": [
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "Youden's J (val-tuned)": [
+   0.1240234375,
+   0.06890869140625,
+   0.0504150390625,
+   0.24072265625,
+   0.157958984375
+  ],
+  "F1-optimal (val-tuned)": [
+   0.12249755859375,
+   0.0703125,
+   0.076416015625,
+   0.381591796875,
+   0.4443359375
+  ]
+ },
+ "val_macro_auc": 0.8666203650418833,
+ "checkpoint_aucMAX": 0.8666695496409605,
+ "test_pred_md5": "bf8054fd00b85b0969c1a9b6db79b6d6",
+ "gt_md5": "46f65834ed658d708ded4ecc8b5a0c7a",
+ "checkpoint_bytes": 2341356467,
+ "exp_dir": "/content/drive/MyDrive/_protocol1_arkplus_headline",
+ "gpu": "NVIDIA L4",
+ "torch": "2.11.0+cu128"
+}

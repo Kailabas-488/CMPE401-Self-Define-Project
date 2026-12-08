@@ -1,0 +1,21 @@
+=====> Max result:  0.8554440573499196 at epoch 19
+mAUC, mMCC, mAP, mF1, mRecall, mAccuracy, mECE = [np.float64(0.8554440573499196), np.float64(0.5219636058648114), np.float64(0.6833654878913187), np.float64(0.6438056472234945), np.float64(0.8271078874788269), np.float64(0.7794871794871796), np.float64(0.1107014566437047)]
+Disease = ['No Finding', 'Enlarged Cardiomediastinum', 'Cardiomegaly', 'Lung Opacity', 'Lung Lesion', 'Edema', 'Consolidation', 'Pneumonia', 'Atelectasis', 'Pneumothorax', 'Pleural Effusion', 'Pleural Other', 'Fracture', 'Support Devices']
+AUC = [0.665 ,0.8117,0.6958,0.8313,0.8419]
+ MCC = [0.1768,0.3368,0.1442,0.4371,0.5184]
+AP = [0.2346,0.4218,0.1321,0.57  ,0.7497]
+F1 = [0.3271,0.4097,0.1827,0.5791,0.7158]
+Recall = [0.6917,0.7475,0.6898,0.8097,0.7957]
+Accuracy = [0.5766,0.7347,0.607 ,0.7259,0.7592]
+ECE = [0.2586,0.2352,0.336 ,0.171 ,0.0668]
+_protocol1_densenet121_cw_screening_run_0: mAUC = 0.7691, mMCC = 0.3226, mAP = 0.4216, mF1 = 0.4429, mRecall = 0.7469, mAccuracy = 0.6807, mECE = 0.2135
+All trials: mAUC  = [0.7691]
+ mMCC  = [0.3226]
+ mAP = [0.4216]
+ mF1 = [0.4429]
+ mRecall = [0.7469]
+ mAccuracy = [0.6807]
+ mECE = [0.2135]
+ Mean / STD over All trials: aAUC = 0.7691(0.0000) aMCC = 0.3226(0.0000) aAP = 0.4216(0.0000) aF1 = 0.4429(0.0000) aRecall = 0.7469(0.0000) aAccuracy = 0.6807(0.0000) aECE = 0.2135(0.0000)  
+AUC/MCC/AP/F1/Recall/Accuracy/ECE(mean/std): 
+[[np.float64(0.664970961633599), np.float64(0.8117219129293028), np.float64(0.6957735064217438), np.float64(0.8312784935409184), np.float64(0.8419449190413489)], [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)], [np.float64(0.1767946321281468), np.float64(0.3367580034780424), np.float64(0.1442121328968269), np.float64(0.4370968584257993), np.float64(0.5183763479212948)], [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)], [np.float64(0.2346096219114208), np.float64(0.42178821539425165), np.float64(0.1320929776365533), np.float64(0.569978561216981), np.float64(0.7496653814407577)], [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)], [np.float64(0.3270821311790729), np.float64(0.40972128719536827), np.float64(0.1827219530610961), np.float64(0.5790867282946996), np.float64(0.7158413367131994)], [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)], [np.float64(0.6916819198698393), np.float64(0.7474821911078359), np.float64(0.6897862232779097), np.float64(0.8096908287866978), np.float64(0.7956980712754981)], [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)], [np.float64(0.5766449856300105), np.float64(0.7347451217667523), np.float64(0.6070488579639994), np.float64(0.7258811072454999), np.float64(0.7592194826803812)], [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)], [np.float64(0.25858804854524786), np.float64(0.23519431006638392), np.float64(0.3360434736584845), np.float64(0.17099038590607352), np.float64(0.06675130708227357)], [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)]]

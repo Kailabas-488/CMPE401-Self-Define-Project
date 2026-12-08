@@ -1,0 +1,51 @@
+macro,value,source
+nTestImages,"33{,}055",results/paper/uncertainty/method.json
+nTestPatients,"9{,}681",results/paper/uncertainty/method.json
+aucRangeAll,0.782--0.816,results/paper/metrics_per_seed_headline.csv
+arkSwinDiff,+0.023,results/paper/uncertainty/auc_diff_ci_headline.csv
+arkSwinCI,+0.021 to +0.025,results/paper/uncertainty/auc_diff_ci_headline.csv
+arkSwinPairs,+0.018 to +0.027,results/paper/uncertainty/auc_diff_ci_headline.csv
+nPairsHold,11,results/paper/uncertainty/auc_diff_ci_headline.csv
+nPairs,15,results/paper/uncertainty/auc_diff_ci_headline.csv
+arkBestEpochs,13/5,results/paper/metrics_per_seed_headline.csv
+swinBestEpochs,23/29,results/paper/metrics_per_seed_headline.csv
+pretrainedBestEpochMax,13,results/paper/metrics_per_seed_headline.csv
+pretrainedBestEpochMin,2,results/paper/metrics_per_seed_headline.csv
+eceRawRange,0.009--0.028,results/paper/operating_points/calibration_headline.csv
+eceAfterRange,0.066--0.080,results/paper/operating_points/calibration_headline.csv
+tempRange,1.49--1.83,results/paper/operating_points/calibration_headline.csv
+lrEffLow,1.9,epoch tables (val_loss) + timm 0.5.4 warmup formula
+lrEffHigh,3.5,epoch tables (val_loss) + timm 0.5.4 warmup formula
+sensHalfRange,0.219--0.339,results/paper/operating_points/operating_points_headline.csv
+specHalfRange,0.931--0.966,results/paper/operating_points/operating_points_headline.csv
+accHalfRange,0.852--0.863,results/paper/operating_points/operating_points_headline.csv
+sensYoudenRange,0.748--0.846,results/paper/operating_points/operating_points_headline.csv
+specYoudenRange,0.602--0.660,results/paper/operating_points/operating_points_headline.csv
+ppvYoudenRange,0.308--0.356,results/paper/operating_points/operating_points_headline.csv
+ppvHalfRange,0.395--0.797,results/paper/operating_points/operating_points_headline.csv
+accYoudenRange,0.633--0.681,results/paper/operating_points/operating_points_headline.csv
+cwDeltaPretrained,$-0.014$ to $-0.007$,results/paper/class_weighted/cw_vs_plain_auc_diff_ci.csv
+cwDeltaSwin,$-0.072$,results/paper/class_weighted/cw_vs_plain_auc_diff_ci.csv
+cwEcePlain,0.015--0.034,results/<model>/_protocol1_<model>_screening_results.txt
+cwEceWeighted,0.175--0.252,results/<model>/_protocol1_<model>_cw_screening_results.txt
+cwFHalfPlain,0.190--0.347,test predictions (screening runs)
+cwFHalfWeighted,0.348--0.473,test predictions (cw screening runs)
+cwFYoudenPlain,0.401--0.440,results/gap1/gap1_all_models.csv
+cwFYoudenWeighted,0.359--0.450,results/gap1_cw/gap1_cw_all_models.csv
+splitAllImages,"223{,}414",results/derived/derived_values.json (computed by build_protocol_splits on CheXpert train.csv)
+splitAllPatients,"64{,}540",results/derived/derived_values.json (computed by build_protocol_splits on CheXpert train.csv)
+splitPoolImages,"190{,}359",results/derived/derived_values.json (computed by build_protocol_splits on CheXpert train.csv)
+splitPoolPatients,"54{,}859",results/derived/derived_values.json (computed by build_protocol_splits on CheXpert train.csv)
+splitSubImages,"38{,}186",results/derived/derived_values.json (computed by build_protocol_splits on CheXpert train.csv)
+splitSubPatients,"10{,}971",results/derived/derived_values.json (computed by build_protocol_splits on CheXpert train.csv)
+splitTestImages,"33{,}055",results/derived/derived_values.json (computed by build_protocol_splits on CheXpert train.csv)
+splitTestPatients,"9{,}681",results/derived/derived_values.json (computed by build_protocol_splits on CheXpert train.csv)
+pwMin,0.93,results/swinl/_protocol1_swinl_cw_screening_pos_weight.json
+pwMax,59.0,results/swinl/_protocol1_swinl_cw_screening_pos_weight.json
+pwAtel,5.66,results/swinl/_protocol1_swinl_cw_screening_pos_weight.json
+pwCard,7.30,results/swinl/_protocol1_swinl_cw_screening_pos_weight.json
+pwCons,13.74,results/swinl/_protocol1_swinl_cw_screening_pos_weight.json
+pwEdem,3.38,results/swinl/_protocol1_swinl_cw_screening_pos_weight.json
+pwEffu,1.55,results/swinl/_protocol1_swinl_cw_screening_pos_weight.json
+arkEpTwo,0.850--0.858,results/arkplus/_protocol1_arkplus_headline/*_epoch_table.csv (epoch 2)
+swinEpTwo,0.749--0.766,results/swinl/_protocol1_swinl_headline/*_epoch_table.csv (epoch 2)

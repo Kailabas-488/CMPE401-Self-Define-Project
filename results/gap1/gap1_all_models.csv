@@ -1,0 +1,69 @@
+model,tier,seed,policy,sensitivity,F1,accuracy,ECE_before,ECE_after,T
+Ark+,headline,13,(calibration),,,,0.0109,0.0707,1.634
+Ark+,headline,13,0.5 default,0.3194,0.3565,0.8603,,,
+Ark+,headline,13,Youden's J (val-tuned),0.8353,0.4548,0.6631,,,
+Ark+,headline,13,F1-optimal (val-tuned),0.7332,0.4655,0.7171,,,
+Ark+,headline,42,(calibration),,,,0.0141,0.0703,1.588
+Ark+,headline,42,0.5 default,0.286,0.3293,0.859,,,
+Ark+,headline,42,Youden's J (val-tuned),0.8107,0.4612,0.6731,,,
+Ark+,headline,42,F1-optimal (val-tuned),0.7334,0.4693,0.7238,,,
+SwinL (control),screening,13,(calibration),,,,0.0271,0.0762,1.634
+SwinL (control),screening,13,0.5 default,0.1416,0.1898,0.8366,,,
+SwinL (control),screening,13,Youden's J (val-tuned),0.7412,0.4005,0.6195,,,
+SwinL (control),screening,13,F1-optimal (val-tuned),0.7092,0.4066,0.6352,,,
+SwinL (control),headline,13,(calibration),,,,0.014,0.0716,1.563
+SwinL (control),headline,13,0.5 default,0.2556,0.3001,0.8523,,,
+SwinL (control),headline,13,Youden's J (val-tuned),0.8165,0.4365,0.6407,,,
+SwinL (control),headline,13,F1-optimal (val-tuned),0.713,0.4418,0.6968,,,
+SwinL (control),headline,42,(calibration),,,,0.0207,0.0797,1.745
+SwinL (control),headline,42,0.5 default,0.2433,0.2849,0.853,,,
+SwinL (control),headline,42,Youden's J (val-tuned),0.7919,0.43,0.6325,,,
+SwinL (control),headline,42,F1-optimal (val-tuned),0.7734,0.4318,0.6463,,,
+SwinB (V2),screening,13,(calibration),,,,0.0263,0.0803,1.782
+SwinB (V2),screening,13,0.5 default,0.2653,0.304,0.8547,,,
+SwinB (V2),screening,13,Youden's J (val-tuned),0.827,0.4313,0.6303,,,
+SwinB (V2),screening,13,F1-optimal (val-tuned),0.7465,0.4411,0.6758,,,
+SwinB (V2),headline,13,(calibration),,,,0.025,0.08,1.829
+SwinB (V2),headline,13,0.5 default,0.2481,0.3001,0.8585,,,
+SwinB (V2),headline,13,Youden's J (val-tuned),0.8404,0.4469,0.649,,,
+SwinB (V2),headline,13,F1-optimal (val-tuned),0.8193,0.4527,0.663,,,
+SwinB (V2),headline,42,(calibration),,,,0.0228,0.0795,1.572
+SwinB (V2),headline,42,0.5 default,0.3388,0.3557,0.858,,,
+SwinB (V2),headline,42,Youden's J (val-tuned),0.8405,0.4506,0.6452,,,
+SwinB (V2),headline,42,F1-optimal (val-tuned),0.757,0.4566,0.6929,,,
+DenseNet-121,screening,13,(calibration),,,,0.0159,0.0663,1.579
+DenseNet-121,screening,13,0.5 default,0.2694,0.3128,0.8522,,,
+DenseNet-121,screening,13,Youden's J (val-tuned),0.8073,0.4251,0.6317,,,
+DenseNet-121,screening,13,F1-optimal (val-tuned),0.723,0.4438,0.6953,,,
+DenseNet-121,headline,13,(calibration),,,,0.0113,0.07,1.562
+DenseNet-121,headline,13,0.5 default,0.2488,0.297,0.8544,,,
+DenseNet-121,headline,13,Youden's J (val-tuned),0.7913,0.4314,0.6582,,,
+DenseNet-121,headline,13,F1-optimal (val-tuned),0.7283,0.4405,0.6843,,,
+DenseNet-121,headline,42,(calibration),,,,0.0085,0.0656,1.489
+DenseNet-121,headline,42,0.5 default,0.2803,0.318,0.8558,,,
+DenseNet-121,headline,42,Youden's J (val-tuned),0.8116,0.442,0.6477,,,
+DenseNet-121,headline,42,F1-optimal (val-tuned),0.6673,0.4502,0.7292,,,
+RadDino,screening,13,(calibration),,,,0.02,0.0734,1.68
+RadDino,screening,13,0.5 default,0.291,0.3355,0.8594,,,
+RadDino,screening,13,Youden's J (val-tuned),0.8687,0.4404,0.6106,,,
+RadDino,screening,13,F1-optimal (val-tuned),0.7889,0.4473,0.6624,,,
+RadDino,headline,13,(calibration),,,,0.0131,0.0667,1.554
+RadDino,headline,13,0.5 default,0.3081,0.3524,0.8613,,,
+RadDino,headline,13,Youden's J (val-tuned),0.8459,0.4509,0.6451,,,
+RadDino,headline,13,F1-optimal (val-tuned),0.7921,0.46,0.6843,,,
+RadDino,headline,42,(calibration),,,,0.0091,0.0733,1.584
+RadDino,headline,42,0.5 default,0.3063,0.3497,0.8627,,,
+RadDino,headline,42,Youden's J (val-tuned),0.8384,0.4607,0.6742,,,
+RadDino,headline,42,F1-optimal (val-tuned),0.7555,0.4753,0.722,,,
+ConvNeXtV2,screening,13,(calibration),,,,0.0338,0.0664,1.396
+ConvNeXtV2,screening,13,0.5 default,0.3186,0.3466,0.854,,,
+ConvNeXtV2,screening,13,Youden's J (val-tuned),0.8266,0.4311,0.6245,,,
+ConvNeXtV2,screening,13,F1-optimal (val-tuned),0.8183,0.4354,0.6371,,,
+ConvNeXtV2,headline,13,(calibration),,,,0.0252,0.0781,1.686
+ConvNeXtV2,headline,13,0.5 default,0.2191,0.2726,0.8542,,,
+ConvNeXtV2,headline,13,Youden's J (val-tuned),0.7484,0.4363,0.6739,,,
+ConvNeXtV2,headline,13,F1-optimal (val-tuned),0.759,0.4392,0.6709,,,
+ConvNeXtV2,headline,42,(calibration),,,,0.0275,0.0765,1.487
+ConvNeXtV2,headline,42,0.5 default,0.3185,0.3358,0.8578,,,
+ConvNeXtV2,headline,42,Youden's J (val-tuned),0.794,0.4582,0.6811,,,
+ConvNeXtV2,headline,42,F1-optimal (val-tuned),0.8012,0.4534,0.6698,,,

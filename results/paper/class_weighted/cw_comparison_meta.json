@@ -1,0 +1,16 @@
+{
+ "n_boot": 2000,
+ "rng_seed": 20261208,
+ "n_test_images": 33055,
+ "n_test_patients": 9681,
+ "models": [
+  "Ark+",
+  "Swin-L (no pretraining)",
+  "Swin V2-B",
+  "DenseNet-121",
+  "RAD-DINO",
+  "ConvNeXt V2-B"
+ ],
+ "skipped": [],
+ "tier": "screening, seed 13, 20% subset"
+}

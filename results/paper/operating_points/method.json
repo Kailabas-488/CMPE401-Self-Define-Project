@@ -1,0 +1,10 @@
+{
+ "n_boot": 2000,
+ "rng_seed": 20261207,
+ "n_test_images": 33055,
+ "n_test_patients": 9681,
+ "threshold_rule": "predicted positive if p > threshold (as AllModels_Gaps_Colab.ipynb)",
+ "thresholds_from": "results/gap1/runs/<run>_fit.json (fitted on the official validation set)",
+ "reproduces": "sensitivity, F1 and accuracy equal results/gap1/gap1_all_models.csv for all 36 run x policy rows",
+ "script": "code/analysis/operating_points.py"
+}

@@ -1,0 +1,26 @@
+{
+ "f1_at_0.5": {
+  "arkplus/cw_screening": 0.457636934847523,
+  "arkplus/screening": 0.32115457200263897,
+  "convnextv2/cw_screening": 0.4383257222197695,
+  "convnextv2/screening": 0.34655378089125044,
+  "densenet121/cw_screening": 0.44578078580315716,
+  "densenet121/screening": 0.31282669816699926,
+  "raddino/cw_screening": 0.4726316978246201,
+  "raddino/screening": 0.3354678563730481,
+  "swinl/cw_screening": 0.3482767187670124,
+  "swinl/screening": 0.18975239621182344,
+  "swinv2b/cw_screening": 0.4481621367490473,
+  "swinv2b/screening": 0.3040305607170807
+ },
+ "split_sizes": {
+  "splitAllImages": "223{,}414",
+  "splitAllPatients": "64{,}540",
+  "splitPoolImages": "190{,}359",
+  "splitPoolPatients": "54{,}859",
+  "splitSubImages": "38{,}186",
+  "splitSubPatients": "10{,}971",
+  "splitTestImages": "33{,}055",
+  "splitTestPatients": "9{,}681"
+ }
+}

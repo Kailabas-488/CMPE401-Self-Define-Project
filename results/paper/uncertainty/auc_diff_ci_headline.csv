@@ -1,0 +1,76 @@
+model_A,model_B,seeds,AUC_A,AUC_B,diff_A_minus_B,CI95_low,CI95_high,CI_excludes_0
+Ark+,Swin-L (no pretraining),seed 13,0.809,0.7822,0.0268,0.0243,0.0292,True
+Ark+,Swin-L (no pretraining),seed 42,0.8028,0.7843,0.0185,0.0165,0.0205,True
+Ark+,Swin-L (no pretraining),seed-mean,0.8059,0.7832,0.0226,0.0208,0.0246,True
+Ark+,Swin-L (no pretraining),A seed 13 vs B seed 42,0.809,0.7843,0.0247,0.0224,0.027,True
+Ark+,Swin-L (no pretraining),A seed 42 vs B seed 13,0.8028,0.7822,0.0206,0.0186,0.0226,True
+Ark+,Swin V2-B,seed 13,0.809,0.8085,0.0005,-0.0012,0.0023,False
+Ark+,Swin V2-B,seed 42,0.8028,0.8064,-0.0037,-0.0052,-0.0019,True
+Ark+,Swin V2-B,seed-mean,0.8059,0.8075,-0.0016,-0.0028,-0.0003,True
+Ark+,Swin V2-B,A seed 13 vs B seed 42,0.809,0.8064,0.0026,0.0009,0.0043,True
+Ark+,Swin V2-B,A seed 42 vs B seed 13,0.8028,0.8085,-0.0057,-0.0073,-0.0042,True
+Ark+,DenseNet-121,seed 13,0.809,0.7876,0.0214,0.019,0.024,True
+Ark+,DenseNet-121,seed 42,0.8028,0.7888,0.0139,0.0117,0.0162,True
+Ark+,DenseNet-121,seed-mean,0.8059,0.7882,0.0177,0.0158,0.0197,True
+Ark+,DenseNet-121,A seed 13 vs B seed 42,0.809,0.7888,0.0202,0.0178,0.0225,True
+Ark+,DenseNet-121,A seed 42 vs B seed 13,0.8028,0.7876,0.0152,0.0132,0.0173,True
+Ark+,RAD-DINO,seed 13,0.809,0.8149,-0.0059,-0.0077,-0.0039,True
+Ark+,RAD-DINO,seed 42,0.8028,0.8162,-0.0134,-0.0155,-0.0113,True
+Ark+,RAD-DINO,seed-mean,0.8059,0.8155,-0.0096,-0.0113,-0.0079,True
+Ark+,RAD-DINO,A seed 13 vs B seed 42,0.809,0.8162,-0.0072,-0.0092,-0.0052,True
+Ark+,RAD-DINO,A seed 42 vs B seed 13,0.8028,0.8149,-0.0121,-0.0141,-0.0101,True
+Ark+,ConvNeXt V2-B,seed 13,0.809,0.7899,0.0191,0.0168,0.0215,True
+Ark+,ConvNeXt V2-B,seed 42,0.8028,0.807,-0.0043,-0.0061,-0.0023,True
+Ark+,ConvNeXt V2-B,seed-mean,0.8059,0.7985,0.0074,0.0058,0.0091,True
+Ark+,ConvNeXt V2-B,A seed 13 vs B seed 42,0.809,0.807,0.002,0.0001,0.0039,True
+Ark+,ConvNeXt V2-B,A seed 42 vs B seed 13,0.8028,0.7899,0.0129,0.0107,0.015,True
+Swin-L (no pretraining),Swin V2-B,seed 13,0.7822,0.8085,-0.0263,-0.0286,-0.024,True
+Swin-L (no pretraining),Swin V2-B,seed 42,0.7843,0.8064,-0.0221,-0.0243,-0.0201,True
+Swin-L (no pretraining),Swin V2-B,seed-mean,0.7832,0.8075,-0.0242,-0.0262,-0.0223,True
+Swin-L (no pretraining),Swin V2-B,A seed 13 vs B seed 42,0.7822,0.8064,-0.0242,-0.0266,-0.0219,True
+Swin-L (no pretraining),Swin V2-B,A seed 42 vs B seed 13,0.7843,0.8085,-0.0242,-0.0264,-0.0221,True
+Swin-L (no pretraining),DenseNet-121,seed 13,0.7822,0.7876,-0.0054,-0.0076,-0.0033,True
+Swin-L (no pretraining),DenseNet-121,seed 42,0.7843,0.7888,-0.0045,-0.0067,-0.0023,True
+Swin-L (no pretraining),DenseNet-121,seed-mean,0.7832,0.7882,-0.005,-0.0069,-0.003,True
+Swin-L (no pretraining),DenseNet-121,A seed 13 vs B seed 42,0.7822,0.7888,-0.0066,-0.009,-0.0041,True
+Swin-L (no pretraining),DenseNet-121,A seed 42 vs B seed 13,0.7843,0.7876,-0.0033,-0.0054,-0.0011,True
+Swin-L (no pretraining),RAD-DINO,seed 13,0.7822,0.8149,-0.0327,-0.0352,-0.0301,True
+Swin-L (no pretraining),RAD-DINO,seed 42,0.7843,0.8162,-0.0319,-0.0344,-0.0295,True
+Swin-L (no pretraining),RAD-DINO,seed-mean,0.7832,0.8155,-0.0323,-0.0347,-0.03,True
+Swin-L (no pretraining),RAD-DINO,A seed 13 vs B seed 42,0.7822,0.8162,-0.034,-0.0368,-0.0314,True
+Swin-L (no pretraining),RAD-DINO,A seed 42 vs B seed 13,0.7843,0.8149,-0.0306,-0.033,-0.0282,True
+Swin-L (no pretraining),ConvNeXt V2-B,seed 13,0.7822,0.7899,-0.0077,-0.01,-0.0054,True
+Swin-L (no pretraining),ConvNeXt V2-B,seed 42,0.7843,0.807,-0.0228,-0.0248,-0.0206,True
+Swin-L (no pretraining),ConvNeXt V2-B,seed-mean,0.7832,0.7985,-0.0152,-0.0171,-0.0134,True
+Swin-L (no pretraining),ConvNeXt V2-B,A seed 13 vs B seed 42,0.7822,0.807,-0.0249,-0.0271,-0.0226,True
+Swin-L (no pretraining),ConvNeXt V2-B,A seed 42 vs B seed 13,0.7843,0.7899,-0.0056,-0.0077,-0.0035,True
+Swin V2-B,DenseNet-121,seed 13,0.8085,0.7876,0.0209,0.019,0.0231,True
+Swin V2-B,DenseNet-121,seed 42,0.8064,0.7888,0.0176,0.0156,0.0196,True
+Swin V2-B,DenseNet-121,seed-mean,0.8075,0.7882,0.0193,0.0175,0.0211,True
+Swin V2-B,DenseNet-121,A seed 13 vs B seed 42,0.8085,0.7888,0.0197,0.0176,0.0219,True
+Swin V2-B,DenseNet-121,A seed 42 vs B seed 13,0.8064,0.7876,0.0189,0.0168,0.021,True
+Swin V2-B,RAD-DINO,seed 13,0.8085,0.8149,-0.0064,-0.0081,-0.0045,True
+Swin V2-B,RAD-DINO,seed 42,0.8064,0.8162,-0.0097,-0.0116,-0.008,True
+Swin V2-B,RAD-DINO,seed-mean,0.8075,0.8155,-0.0081,-0.0096,-0.0065,True
+Swin V2-B,RAD-DINO,A seed 13 vs B seed 42,0.8085,0.8162,-0.0077,-0.0095,-0.0058,True
+Swin V2-B,RAD-DINO,A seed 42 vs B seed 13,0.8064,0.8149,-0.0084,-0.0103,-0.0067,True
+Swin V2-B,ConvNeXt V2-B,seed 13,0.8085,0.7899,0.0186,0.0167,0.0206,True
+Swin V2-B,ConvNeXt V2-B,seed 42,0.8064,0.807,-0.0006,-0.0021,0.001,False
+Swin V2-B,ConvNeXt V2-B,seed-mean,0.8075,0.7985,0.009,0.0077,0.0104,True
+Swin V2-B,ConvNeXt V2-B,A seed 13 vs B seed 42,0.8085,0.807,0.0015,-0.0,0.0031,False
+Swin V2-B,ConvNeXt V2-B,A seed 42 vs B seed 13,0.8064,0.7899,0.0165,0.0146,0.0186,True
+DenseNet-121,RAD-DINO,seed 13,0.7876,0.8149,-0.0273,-0.0297,-0.0249,True
+DenseNet-121,RAD-DINO,seed 42,0.7888,0.8162,-0.0274,-0.0299,-0.0249,True
+DenseNet-121,RAD-DINO,seed-mean,0.7882,0.8155,-0.0273,-0.0297,-0.0251,True
+DenseNet-121,RAD-DINO,A seed 13 vs B seed 42,0.7876,0.8162,-0.0286,-0.0312,-0.0261,True
+DenseNet-121,RAD-DINO,A seed 42 vs B seed 13,0.7888,0.8149,-0.0261,-0.0286,-0.0236,True
+DenseNet-121,ConvNeXt V2-B,seed 13,0.7876,0.7899,-0.0023,-0.0042,-0.0004,True
+DenseNet-121,ConvNeXt V2-B,seed 42,0.7888,0.807,-0.0182,-0.0204,-0.0161,True
+DenseNet-121,ConvNeXt V2-B,seed-mean,0.7882,0.7985,-0.0103,-0.012,-0.0087,True
+DenseNet-121,ConvNeXt V2-B,A seed 13 vs B seed 42,0.7876,0.807,-0.0195,-0.0216,-0.0174,True
+DenseNet-121,ConvNeXt V2-B,A seed 42 vs B seed 13,0.7888,0.7899,-0.0011,-0.0032,0.0009,False
+RAD-DINO,ConvNeXt V2-B,seed 13,0.8149,0.7899,0.025,0.0226,0.0274,True
+RAD-DINO,ConvNeXt V2-B,seed 42,0.8162,0.807,0.0091,0.0073,0.0111,True
+RAD-DINO,ConvNeXt V2-B,seed-mean,0.8155,0.7985,0.0171,0.0152,0.019,True
+RAD-DINO,ConvNeXt V2-B,A seed 13 vs B seed 42,0.8149,0.807,0.0078,0.006,0.0097,True
+RAD-DINO,ConvNeXt V2-B,A seed 42 vs B seed 13,0.8162,0.7899,0.0263,0.0238,0.0289,True

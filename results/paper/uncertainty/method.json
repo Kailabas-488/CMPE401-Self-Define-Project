@@ -1,0 +1,9 @@
+{
+ "n_boot": 2000,
+ "rng_seed": 20261112,
+ "n_test_images": 33055,
+ "n_test_patients": 9681,
+ "method": "patient-level (cluster) bootstrap, percentile 95% intervals; weights = number of times each patient is drawn",
+ "inputs": "results/<model>/_protocol1_<model>_headline/{<run>.csv, gt.csv}",
+ "script": "code/analysis/uncertainty.py"
+}

@@ -1,0 +1,42 @@
+{
+ "utc": "2026-11-12T04:34:54+00:00",
+ "model_name": "convnextv2_base",
+ "amp_dtype": "fp16",
+ "code_tag": "protocol1-baselines-v1",
+ "micro_batch": 64,
+ "grad_accum_steps": 1,
+ "effective_batch": 64,
+ "gpu_memory_gb": 102.0,
+ "split_fingerprints": {
+  "train_pool": [
+   190359,
+   "fd210ea10a3f5c364de5d167b57144f3"
+  ],
+  "held_out_test": [
+   33055,
+   "03d149b5a3504245e7e9a2f42a1c2e9f"
+  ],
+  "ablation_subset": [
+   38186,
+   "87c42c824823e16386ee0cbc026202db"
+  ],
+  "official_valid": [
+   234,
+   "bca0b7e132dfc73e7aab492cf40cc084"
+  ]
+ },
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "timm": "0.5.4",
+ "transformers": "5.13.1",
+ "numpy": "2.0.2",
+ "sklearn": "1.6.1",
+ "code_md5": {
+  "engine.py": "c5b6e179169c35481be1d6e54c9179af",
+  "trainer.py": "3b368affdd29b1b03475f82474ebfa6a",
+  "models.py": "e0ced0f809680aaebfc97ec3fd6d0e14",
+  "dataloader.py": "6aba3a804bb10625a49c9027734a7b76",
+  "utils.py": "a7c17deb55d24e826c74b46ad848c441"
+ }
+}

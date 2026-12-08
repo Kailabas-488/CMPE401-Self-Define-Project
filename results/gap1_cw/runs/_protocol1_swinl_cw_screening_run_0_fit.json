@@ -1,0 +1,50 @@
+{
+ "model": "SwinL (control)",
+ "run": "_protocol1_swinl_cw_screening_run_0",
+ "tier": "cw_screening",
+ "seed": 13,
+ "classes": [
+  "Atelectasis",
+  "Cardiomegaly",
+  "Consolidation",
+  "Edema",
+  "Pleural Effusion"
+ ],
+ "n_val": 234,
+ "n_test": 33055,
+ "amp_dtype": "fp16",
+ "T": 0.45526019654355254,
+ "ECE_before": 0.2506269474747934,
+ "ECE_after": 0.2326621638192276,
+ "thresholds": {
+  "0.5 default": [
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "Youden's J (val-tuned)": [
+   0.4912109375,
+   0.403076171875,
+   0.43701171875,
+   0.44140625,
+   0.42431640625
+  ],
+  "F1-optimal (val-tuned)": [
+   0.489990234375,
+   0.403076171875,
+   0.50830078125,
+   0.47021484375,
+   0.420654296875
+  ]
+ },
+ "val_macro_auc": 0.7642600063011797,
+ "checkpoint_aucMAX": 0.7642589270533346,
+ "test_pred_md5": "4a334b6c72817eacf0e40533375934dd",
+ "gt_md5": "46f65834ed658d708ded4ecc8b5a0c7a",
+ "checkpoint_bytes": 2341360335,
+ "exp_dir": "/content/drive/MyDrive/ark_plus_chexpert_checkpoints/Models/Classification/CheXpert/_protocol1_swinl_cw_screening",
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "torch": "2.11.0+cu128"
+}

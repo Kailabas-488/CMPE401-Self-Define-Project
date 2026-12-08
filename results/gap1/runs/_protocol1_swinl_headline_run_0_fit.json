@@ -1,0 +1,50 @@
+{
+ "model": "SwinL (control)",
+ "run": "_protocol1_swinl_headline_run_0",
+ "tier": "headline",
+ "seed": 13,
+ "classes": [
+  "Atelectasis",
+  "Cardiomegaly",
+  "Consolidation",
+  "Edema",
+  "Pleural Effusion"
+ ],
+ "n_val": 234,
+ "n_test": 33055,
+ "amp_dtype": "fp16",
+ "T": 1.562633601982783,
+ "ECE_before": 0.013968780291385213,
+ "ECE_after": 0.07163379669889373,
+ "thresholds": {
+  "0.5 default": [
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "Youden's J (val-tuned)": [
+   0.1300048828125,
+   0.08526611328125,
+   0.045867919921875,
+   0.188232421875,
+   0.2880859375
+  ],
+  "F1-optimal (val-tuned)": [
+   0.1304931640625,
+   0.086181640625,
+   0.06793212890625,
+   0.351318359375,
+   0.36328125
+  ]
+ },
+ "val_macro_auc": 0.8647667201687772,
+ "checkpoint_aucMAX": 0.8647408853551146,
+ "test_pred_md5": "5bd7c48d3ce8c80caf2216076a65056d",
+ "gt_md5": "46f65834ed658d708ded4ecc8b5a0c7a",
+ "checkpoint_bytes": 2341351447,
+ "exp_dir": "/content/drive/MyDrive/ark_plus_chexpert_checkpoints/Models/Classification/CheXpert/_protocol1_swinl_headline",
+ "gpu": "NVIDIA L4",
+ "torch": "2.11.0+cu128"
+}

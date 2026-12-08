@@ -1,0 +1,211 @@
+model,tier,seed,class,metric,value
+Ark+,screening,13,Atelectasis,AUC,0.6897
+Ark+,screening,13,Cardiomegaly,AUC,0.8373
+Ark+,screening,13,Consolidation,AUC,0.7204
+Ark+,screening,13,Edema,AUC,0.8426
+Ark+,screening,13,Pleural Effusion,AUC,0.8672
+Ark+,screening,13,Atelectasis,F1,0.3402
+Ark+,screening,13,Cardiomegaly,F1,0.4372
+Ark+,screening,13,Consolidation,F1,0.1872
+Ark+,screening,13,Edema,F1,0.5992
+Ark+,screening,13,Pleural Effusion,F1,0.7399
+Ark+,screening,13,Atelectasis,Sensitivity,0.6534
+Ark+,screening,13,Cardiomegaly,Sensitivity,0.7684
+Ark+,screening,13,Consolidation,Sensitivity,0.7591
+Ark+,screening,13,Edema,Sensitivity,0.7847
+Ark+,screening,13,Pleural Effusion,Sensitivity,0.8155
+Ark+,screening,13,Atelectasis,Accuracy,0.623
+Ark+,screening,13,Cardiomegaly,Accuracy,0.7564
+Ark+,screening,13,Consolidation,Accuracy,0.5802
+Ark+,screening,13,Edema,Accuracy,0.7555
+Ark+,screening,13,Pleural Effusion,Accuracy,0.7814
+Ark+,screening,13,Atelectasis,MCC,0.1953
+Ark+,screening,13,Cardiomegaly,MCC,0.3718
+Ark+,screening,13,Consolidation,MCC,0.1605
+Ark+,screening,13,Edema,MCC,0.4634
+Ark+,screening,13,Pleural Effusion,MCC,0.5613
+Ark+,screening,13,Atelectasis,AP,0.2667
+Ark+,screening,13,Cardiomegaly,AP,0.4751
+Ark+,screening,13,Consolidation,AP,0.1502
+Ark+,screening,13,Edema,AP,0.5986
+Ark+,screening,13,Pleural Effusion,AP,0.7916
+Ark+,screening,13,Atelectasis,ECE,0.0145
+Ark+,screening,13,Cardiomegaly,ECE,0.0138
+Ark+,screening,13,Consolidation,ECE,0.0084
+Ark+,screening,13,Edema,ECE,0.025
+Ark+,screening,13,Pleural Effusion,ECE,0.0131
+Swin-L (no pretraining),screening,13,Atelectasis,AUC,0.6306
+Swin-L (no pretraining),screening,13,Cardiomegaly,AUC,0.7646
+Swin-L (no pretraining),screening,13,Consolidation,AUC,0.6691
+Swin-L (no pretraining),screening,13,Edema,AUC,0.8042
+Swin-L (no pretraining),screening,13,Pleural Effusion,AUC,0.809
+Swin-L (no pretraining),screening,13,Atelectasis,F1,0.3042
+Swin-L (no pretraining),screening,13,Cardiomegaly,F1,0.3648
+Swin-L (no pretraining),screening,13,Consolidation,F1,0.1623
+Swin-L (no pretraining),screening,13,Edema,F1,0.5536
+Swin-L (no pretraining),screening,13,Pleural Effusion,F1,0.6843
+Swin-L (no pretraining),screening,13,Atelectasis,Sensitivity,0.7226
+Swin-L (no pretraining),screening,13,Cardiomegaly,Sensitivity,0.6844
+Swin-L (no pretraining),screening,13,Consolidation,Sensitivity,0.7962
+Swin-L (no pretraining),screening,13,Edema,Sensitivity,0.784
+Swin-L (no pretraining),screening,13,Pleural Effusion,Sensitivity,0.7793
+Swin-L (no pretraining),screening,13,Atelectasis,Accuracy,0.5082
+Swin-L (no pretraining),screening,13,Cardiomegaly,Accuracy,0.7065
+Swin-L (no pretraining),screening,13,Consolidation,Accuracy,0.4765
+Swin-L (no pretraining),screening,13,Edema,Accuracy,0.7055
+Swin-L (no pretraining),screening,13,Pleural Effusion,Accuracy,0.7259
+Swin-L (no pretraining),screening,13,Atelectasis,MCC,0.1386
+Swin-L (no pretraining),screening,13,Cardiomegaly,MCC,0.2735
+Swin-L (no pretraining),screening,13,Consolidation,MCC,0.1235
+Swin-L (no pretraining),screening,13,Edema,MCC,0.3979
+Swin-L (no pretraining),screening,13,Pleural Effusion,MCC,0.459
+Swin-L (no pretraining),screening,13,Atelectasis,AP,0.2087
+Swin-L (no pretraining),screening,13,Cardiomegaly,AP,0.3325
+Swin-L (no pretraining),screening,13,Consolidation,AP,0.1109
+Swin-L (no pretraining),screening,13,Edema,AP,0.5227
+Swin-L (no pretraining),screening,13,Pleural Effusion,AP,0.7093
+Swin-L (no pretraining),screening,13,Atelectasis,ECE,0.0197
+Swin-L (no pretraining),screening,13,Cardiomegaly,ECE,0.0112
+Swin-L (no pretraining),screening,13,Consolidation,ECE,0.0068
+Swin-L (no pretraining),screening,13,Edema,ECE,0.0223
+Swin-L (no pretraining),screening,13,Pleural Effusion,ECE,0.0756
+Swin V2-B,screening,13,Atelectasis,AUC,0.6825
+Swin V2-B,screening,13,Cardiomegaly,AUC,0.8329
+Swin V2-B,screening,13,Consolidation,AUC,0.7173
+Swin V2-B,screening,13,Edema,AUC,0.8457
+Swin V2-B,screening,13,Pleural Effusion,AUC,0.8694
+Swin V2-B,screening,13,Atelectasis,F1,0.3325
+Swin V2-B,screening,13,Cardiomegaly,F1,0.4363
+Swin V2-B,screening,13,Consolidation,F1,0.1859
+Swin V2-B,screening,13,Edema,F1,0.6003
+Swin V2-B,screening,13,Pleural Effusion,F1,0.7423
+Swin V2-B,screening,13,Atelectasis,Sensitivity,0.7147
+Swin V2-B,screening,13,Cardiomegaly,Sensitivity,0.7654
+Swin V2-B,screening,13,Consolidation,Sensitivity,0.7492
+Swin V2-B,screening,13,Edema,Sensitivity,0.7964
+Swin V2-B,screening,13,Pleural Effusion,Sensitivity,0.813
+Swin V2-B,screening,13,Atelectasis,Accuracy,0.5732
+Swin V2-B,screening,13,Cardiomegaly,Accuracy,0.7564
+Swin V2-B,screening,13,Consolidation,Accuracy,0.5823
+Swin V2-B,screening,13,Edema,Accuracy,0.753
+Swin V2-B,screening,13,Pleural Effusion,Accuracy,0.7848
+Swin V2-B,screening,13,Atelectasis,MCC,0.1873
+Swin V2-B,screening,13,Cardiomegaly,MCC,0.3702
+Swin V2-B,screening,13,Consolidation,MCC,0.1571
+Swin V2-B,screening,13,Edema,MCC,0.4658
+Swin V2-B,screening,13,Pleural Effusion,MCC,0.5662
+Swin V2-B,screening,13,Atelectasis,AP,0.2573
+Swin V2-B,screening,13,Cardiomegaly,AP,0.4614
+Swin V2-B,screening,13,Consolidation,AP,0.141
+Swin V2-B,screening,13,Edema,AP,0.6001
+Swin V2-B,screening,13,Pleural Effusion,AP,0.7967
+Swin V2-B,screening,13,Atelectasis,ECE,0.0351
+Swin V2-B,screening,13,Cardiomegaly,ECE,0.0123
+Swin V2-B,screening,13,Consolidation,ECE,0.0093
+Swin V2-B,screening,13,Edema,ECE,0.0232
+Swin V2-B,screening,13,Pleural Effusion,ECE,0.0513
+DenseNet-121,screening,13,Atelectasis,AUC,0.6692
+DenseNet-121,screening,13,Cardiomegaly,AUC,0.8167
+DenseNet-121,screening,13,Consolidation,AUC,0.7054
+DenseNet-121,screening,13,Edema,AUC,0.8363
+DenseNet-121,screening,13,Pleural Effusion,AUC,0.8596
+DenseNet-121,screening,13,Atelectasis,F1,0.3223
+DenseNet-121,screening,13,Cardiomegaly,F1,0.4268
+DenseNet-121,screening,13,Consolidation,F1,0.1768
+DenseNet-121,screening,13,Edema,F1,0.5896
+DenseNet-121,screening,13,Pleural Effusion,F1,0.733
+DenseNet-121,screening,13,Atelectasis,Sensitivity,0.7
+DenseNet-121,screening,13,Cardiomegaly,Sensitivity,0.7433
+DenseNet-121,screening,13,Consolidation,Sensitivity,0.7492
+DenseNet-121,screening,13,Edema,Sensitivity,0.7847
+DenseNet-121,screening,13,Pleural Effusion,Sensitivity,0.8229
+DenseNet-121,screening,13,Atelectasis,Accuracy,0.5621
+DenseNet-121,screening,13,Cardiomegaly,Accuracy,0.7541
+DenseNet-121,screening,13,Consolidation,Accuracy,0.5558
+DenseNet-121,screening,13,Edema,Accuracy,0.7455
+DenseNet-121,screening,13,Pleural Effusion,Accuracy,0.7715
+DenseNet-121,screening,13,Atelectasis,MCC,0.1694
+DenseNet-121,screening,13,Cardiomegaly,MCC,0.3559
+DenseNet-121,screening,13,Consolidation,MCC,0.1427
+DenseNet-121,screening,13,Edema,MCC,0.4498
+DenseNet-121,screening,13,Pleural Effusion,MCC,0.5474
+DenseNet-121,screening,13,Atelectasis,AP,0.2456
+DenseNet-121,screening,13,Cardiomegaly,AP,0.4358
+DenseNet-121,screening,13,Consolidation,AP,0.1332
+DenseNet-121,screening,13,Edema,AP,0.5795
+DenseNet-121,screening,13,Pleural Effusion,AP,0.7797
+DenseNet-121,screening,13,Atelectasis,ECE,0.0179
+DenseNet-121,screening,13,Cardiomegaly,ECE,0.01
+DenseNet-121,screening,13,Consolidation,ECE,0.0096
+DenseNet-121,screening,13,Edema,ECE,0.0128
+DenseNet-121,screening,13,Pleural Effusion,ECE,0.029
+RAD-DINO,screening,13,Atelectasis,AUC,0.6978
+RAD-DINO,screening,13,Cardiomegaly,AUC,0.8511
+RAD-DINO,screening,13,Consolidation,AUC,0.7287
+RAD-DINO,screening,13,Edema,AUC,0.8495
+RAD-DINO,screening,13,Pleural Effusion,AUC,0.8806
+RAD-DINO,screening,13,Atelectasis,F1,0.3466
+RAD-DINO,screening,13,Cardiomegaly,F1,0.4543
+RAD-DINO,screening,13,Consolidation,F1,0.1987
+RAD-DINO,screening,13,Edema,F1,0.5991
+RAD-DINO,screening,13,Pleural Effusion,F1,0.7562
+RAD-DINO,screening,13,Atelectasis,Sensitivity,0.6453
+RAD-DINO,screening,13,Cardiomegaly,Sensitivity,0.7971
+RAD-DINO,screening,13,Consolidation,Sensitivity,0.6993
+RAD-DINO,screening,13,Edema,Sensitivity,0.8183
+RAD-DINO,screening,13,Pleural Effusion,Sensitivity,0.8217
+RAD-DINO,screening,13,Atelectasis,Accuracy,0.638
+RAD-DINO,screening,13,Cardiomegaly,Accuracy,0.7642
+RAD-DINO,screening,13,Consolidation,Accuracy,0.6408
+RAD-DINO,screening,13,Edema,Accuracy,0.745
+RAD-DINO,screening,13,Pleural Effusion,Accuracy,0.798
+RAD-DINO,screening,13,Atelectasis,MCC,0.2045
+RAD-DINO,screening,13,Cardiomegaly,MCC,0.3958
+RAD-DINO,screening,13,Consolidation,MCC,0.1687
+RAD-DINO,screening,13,Edema,MCC,0.4661
+RAD-DINO,screening,13,Pleural Effusion,MCC,0.5911
+RAD-DINO,screening,13,Atelectasis,AP,0.2787
+RAD-DINO,screening,13,Cardiomegaly,AP,0.4972
+RAD-DINO,screening,13,Consolidation,AP,0.166
+RAD-DINO,screening,13,Edema,AP,0.6124
+RAD-DINO,screening,13,Pleural Effusion,AP,0.8094
+RAD-DINO,screening,13,Atelectasis,ECE,0.0177
+RAD-DINO,screening,13,Cardiomegaly,ECE,0.0321
+RAD-DINO,screening,13,Consolidation,ECE,0.0067
+RAD-DINO,screening,13,Edema,ECE,0.0272
+RAD-DINO,screening,13,Pleural Effusion,ECE,0.0161
+ConvNeXt V2-B,screening,13,Atelectasis,AUC,0.6872
+ConvNeXt V2-B,screening,13,Cardiomegaly,AUC,0.8228
+ConvNeXt V2-B,screening,13,Consolidation,AUC,0.7086
+ConvNeXt V2-B,screening,13,Edema,AUC,0.842
+ConvNeXt V2-B,screening,13,Pleural Effusion,AUC,0.8676
+ConvNeXt V2-B,screening,13,Atelectasis,F1,0.3365
+ConvNeXt V2-B,screening,13,Cardiomegaly,F1,0.399
+ConvNeXt V2-B,screening,13,Consolidation,F1,0.1867
+ConvNeXt V2-B,screening,13,Edema,F1,0.5941
+ConvNeXt V2-B,screening,13,Pleural Effusion,F1,0.7439
+ConvNeXt V2-B,screening,13,Atelectasis,Sensitivity,0.7187
+ConvNeXt V2-B,screening,13,Cardiomegaly,Sensitivity,0.8168
+ConvNeXt V2-B,screening,13,Consolidation,Sensitivity,0.7097
+ConvNeXt V2-B,screening,13,Edema,Sensitivity,0.8141
+ConvNeXt V2-B,screening,13,Pleural Effusion,Sensitivity,0.822
+ConvNeXt V2-B,screening,13,Atelectasis,Accuracy,0.5784
+ConvNeXt V2-B,screening,13,Cardiomegaly,Accuracy,0.697
+ConvNeXt V2-B,screening,13,Consolidation,Accuracy,0.6064
+ConvNeXt V2-B,screening,13,Edema,Accuracy,0.7409
+ConvNeXt V2-B,screening,13,Pleural Effusion,Accuracy,0.7843
+ConvNeXt V2-B,screening,13,Atelectasis,MCC,0.1941
+ConvNeXt V2-B,screening,13,Cardiomegaly,MCC,0.3363
+ConvNeXt V2-B,screening,13,Consolidation,MCC,0.1529
+ConvNeXt V2-B,screening,13,Edema,MCC,0.4586
+ConvNeXt V2-B,screening,13,Pleural Effusion,MCC,0.568
+ConvNeXt V2-B,screening,13,Atelectasis,AP,0.2626
+ConvNeXt V2-B,screening,13,Cardiomegaly,AP,0.4501
+ConvNeXt V2-B,screening,13,Consolidation,AP,0.1405
+ConvNeXt V2-B,screening,13,Edema,AP,0.5963
+ConvNeXt V2-B,screening,13,Pleural Effusion,AP,0.7933
+ConvNeXt V2-B,screening,13,Atelectasis,ECE,0.0532
+ConvNeXt V2-B,screening,13,Cardiomegaly,ECE,0.0478
+ConvNeXt V2-B,screening,13,Consolidation,ECE,0.019
+ConvNeXt V2-B,screening,13,Edema,ECE,0.0262
+ConvNeXt V2-B,screening,13,Pleural Effusion,ECE,0.0228

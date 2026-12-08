@@ -1,0 +1,287 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\input{numbers}
+
+\begin{document}
+
+\title{Does Medical Pretraining Change What a Chest X-Ray Classifier Needs?\\
+A Controlled Six-Model Study on CheXpert}
+
+\author{\IEEEauthorblockN{Yi-An (Ian) Su}
+\IEEEauthorblockA{CMPE 401 Self-Defined Project\\
+School of Engineering\\
+The University of British Columbia, Okanagan}}
+
+\maketitle
+
+\begin{abstract}
+Chest X-ray classifiers are usually compared by the area under the ROC curve (AUC). AUC does not say how long a model
+must train, whether its probabilities can be trusted, or whether it misses most positive findings at its default
+threshold. We ask whether large-scale medical pretraining changes these three needs. Six classifiers, including the
+medical foundation model Ark+ and the same Swin-Large architecture trained from scratch, were fine-tuned on CheXpert
+with one identical recipe and evaluated once on a patient-disjoint held-out test set of \nTestImages{} images
+(\nTestPatients{} patients). Medical pretraining raised test macro-AUC by \arkSwinDiff{} over the matched
+from-scratch control, a difference that held for every pairing of seeds, and the pretrained models reached their best
+validation AUC within \pretrainedBestEpochMax{} epochs while the control needed \swinBestEpochs{} (seed 13/42). In contrast, the deployment
+problems were shared by all six models: at the default 0.5 threshold mean sensitivity was only \sensHalfRange{}, a
+threshold fitted on validation data raised it to \sensYoudenRange{} at a specificity of \specYoudenRange{}, temperature
+scaling made already well-calibrated outputs worse, and class-weighted loss lowered AUC and calibration while its F1
+gain matched what threshold tuning gives without retraining. Pretraining changed how long a model needs to train, but
+not how its operating point should be chosen.
+\end{abstract}
+
+\begin{IEEEkeywords}
+chest radiography, foundation models, transfer learning, calibration, decision thresholds, class imbalance
+\end{IEEEkeywords}
+
+\section{Introduction}
+Automated reading of chest radiographs is one of the most studied applications of deep learning in medical imaging,
+and the CheXpert dataset~\cite{irvin2019chexpert} is a standard benchmark for it. Models are usually ranked by
+macro-AUC. AUC measures ranking quality only; a deployed classifier also needs a decision threshold, probabilities that
+mean what they say, and a training budget. On a long-tailed multi-label task, a model can have a high AUC and a high
+accuracy at the default threshold of 0.5 while detecting only a minority of the positive cases.
+
+Foundation models pretrained on large collections of chest radiographs, such as Ark+~\cite{ma2025ark} and
+RAD-DINO~\cite{perezgarcia2025raddino}, are now common starting points. It is less clear whether such pretraining
+changes what a downstream classifier \emph{needs}. We ask three questions:
+\begin{enumerate}
+\item[(a)] \textbf{Training length.} Does medical pretraining change how long fine-tuning must run?
+\item[(b)] \textbf{Thresholds and calibration.} Does it change where the decision threshold should sit, and whether
+its raw probabilities need recalibration?
+\item[(c)] \textbf{Long-tail loss.} Does a pretrained model still benefit from a class-weighted loss?
+\end{enumerate}
+To answer them we train six architectures with one frozen recipe, including an architecture-matched control (Ark+'s
+Swin-Large trained from random initialization) that isolates the effect of pretraining. We contribute no new model;
+the contribution is a controlled, uncertainty-quantified answer to these three questions, with every number traced to
+a released result file.
+
+\section{Related Work}
+\textbf{Chest X-ray classification.} CheXpert~\cite{irvin2019chexpert} provides frontal and lateral radiographs with
+14 observation labels, including uncertain labels, and five ``competition'' findings used for evaluation. CNNs such as
+DenseNet-121~\cite{huang2017densenet} (as in CheXNet~\cite{rajpurkar2017chexnet}) and, more recently, vision
+transformers~\cite{liu2021swin,liu2022swinv2} and modern ConvNets~\cite{woo2023convnextv2} are standard backbones.
+
+\textbf{Medical foundation models.} Ark+~\cite{ma2025ark,ma2023foundationark} pretrains a Swin-Large encoder with
+supervision from several differently labeled chest X-ray datasets. RAD-DINO~\cite{perezgarcia2025raddino} applies
+DINOv2 self-supervision~\cite{oquab2024dinov2} to chest radiographs without text. Both report strong transfer, but
+compare against different architectures, so the effect of pretraining and of architecture are entangled.
+
+\textbf{Pretraining and training length.} He et al.~\cite{he2019rethinking} showed that randomly initialized detectors
+can match ImageNet-pretrained ones given a longer schedule, and Raghu et al.~\cite{raghu2019transfusion} found that
+ImageNet transfer to medical images mainly speeds convergence. We test this with a medical foundation model and an
+architecture-matched control.
+
+\textbf{Calibration and thresholds.} Modern networks are often over-confident; temperature
+scaling~\cite{guo2017calibration} is the standard fix, measured by the expected calibration error
+(ECE)~\cite{naeini2015ece}. Youden's $J$~\cite{youden1950index} selects the ROC operating point that maximizes
+sensitivity $+$ specificity $-1$.
+
+\textbf{Long-tail losses.} Class-weighted binary cross-entropy (BCE), focal loss~\cite{lin2017focal}, class-balanced
+loss~\cite{cui2019classbalanced} and asymmetric loss~\cite{ridnik2021asl} re-weight rare positives.
+CheX-DS~\cite{li2025chexds} combines weighted BCE and asymmetric loss in a DenseNet/Swin ensemble on ChestX-ray14. We
+instead ask whether such a loss is still useful once large-scale pretraining is present.
+
+\section{Methods}
+\subsection{Data and splits}
+We use the CheXpert-small training set (\splitAllImages{} images, \splitAllPatients{} patients). \textbf{15\% of
+patients} are held out as the test set (\splitTestImages{} images,
+\splitTestPatients{} patients); the remaining \splitPoolImages{} images (\splitPoolPatients{} patients) form the
+training pool. No patient appears in both. The official validation set (234 images) is used for checkpoint selection,
+threshold fitting and calibration only. Uncertain labels are mapped to negative (``U-Zeros''). Models are trained on
+all 14 labels; results are reported on the five competition findings (atelectasis, cardiomegaly, consolidation, edema,
+pleural effusion). The test set was evaluated once per trained model, after training.
+
+\subsection{Models}
+Table~\ref{tab:models} lists the six models. Ark+ and the Swin-L control share the architecture exactly, so their
+difference is the pretraining alone. Ark+'s original task-specific additions (per-class uncertain-label handling,
+class-weighted loss, co-occurrence regularization) were removed so that all six models use the same recipe.
+
+\begin{table}[t]
+\centering
+\caption{The six models. All were fine-tuned with the same recipe (Table~\ref{tab:protocol}).}
+\label{tab:models}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Model & Architecture & Initialization \\
+\midrule
+Ark+~\cite{ma2025ark} & Swin-L & Chest X-rays, supervised \\
+Swin-L (scratch) & Swin-L & Random (control) \\
+Swin V2-B~\cite{liu2022swinv2} & Swin V2 Base & ImageNet-22k \\
+DenseNet-121~\cite{huang2017densenet} & DenseNet-121 & ImageNet-1k \\
+RAD-DINO~\cite{perezgarcia2025raddino} & ViT-B/14 & Chest X-rays, self-sup. \\
+ConvNeXt V2-B~\cite{woo2023convnextv2} & ConvNeXt V2 Base & ImageNet-22k \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Training protocol}
+Table~\ref{tab:protocol} gives the recipe. The best checkpoint is the epoch with the highest validation macro-AUC.
+The configured learning-rate schedule is cosine with one warm-up epoch. The training code (inherited from the
+upstream Ark implementation) passes the validation loss to the scheduler's step function, which the scheduler
+interprets as the epoch number; the schedule therefore never leaves warm-up, and the effective learning rate is
+$10^{-6}$ in the first epoch and then $10^{-6} + 4.9\times10^{-5}\times$ the previous epoch's validation loss, i.e.\
+\lrEffLow--\lrEffHigh${}\times10^{-5}$ with no decay. Ark+ had already been trained this way, so the same behaviour was
+kept for all six models to keep the comparison controlled.
+
+\begin{table}[t]
+\centering
+\caption{Frozen training protocol, identical for all six models.}
+\label{tab:protocol}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Setting & Value \\
+\midrule
+Input & $320\times320$, random resized crop $+$ flip \\
+Loss & Binary cross-entropy, 14 labels \\
+Optimizer & AdamW~\cite{loshchilov2019adamw}, lr $5\times10^{-5}$, wd 0.05 \\
+Batch & 64 images per optimizer step \\
+Epochs & 30; checkpoint = best validation macro-AUC \\
+Headline runs & full training pool, seeds 13 and 42 \\
+Screening runs & 20\% patient subset (\splitSubImages{} images), seed 13 \\
+Test-time & average over ten crops \\
+Hardware & NVIDIA RTX PRO 6000 Blackwell (96\,GB) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Evaluation}
+\textbf{Ranking and calibration.} Macro-AUC and average precision (AP) are averaged over the five findings. ECE uses
+ten equal-width probability bins per finding, averaged over findings.
+
+\textbf{Uncertainty.} Test-set uncertainty is estimated with a patient-level bootstrap~\cite{efron1993bootstrap}:
+2{,}000 resamples of the test patients, with all images of a drawn patient included, and percentile 95\% confidence
+intervals (CIs). Differences between models are computed on the same resampled patients. With two seeds per model,
+seed-to-seed variation cannot be estimated, so we report each seed separately and call a difference consistent only if
+all four seed pairings agree in sign and each CI excludes zero. Two-seed results are reported as min--max ranges.
+
+\textbf{Operating points.} Three threshold policies are compared: a fixed 0.5, Youden's $J$, and the F1-maximizing
+threshold, the last two fitted per finding on the validation set and applied once to the test set. We report
+sensitivity, specificity, false-positive rate, positive predictive value (PPV) and accuracy, where accuracy is the
+mean over findings of $(\mathrm{TP}+\mathrm{TN})/N$ at the stated threshold. A single temperature $T$ per model,
+fitted on validation by negative log-likelihood, tests post-hoc calibration~\cite{guo2017calibration}.
+
+\textbf{Class-weighted loss (question c).} Each model was retrained on the screening subset with BCE whose positive
+term is weighted by $w_c = (N - n_c)/n_c$, the ratio of negatives to positives of label $c$ in that subset
+(\pwMin--\pwMax{} over the 14 labels; \pwEffu{} for pleural effusion up to \pwCons{} for consolidation). Everything else
+was unchanged, and each class-weighted run is compared with the plain run of the same model, subset and seed.
+
+\input{tables/headline}
+
+\section{Results}
+\subsection{Effect of pretraining on accuracy and training length}
+Table~\ref{tab:headline} reports the headline results. Test macro-AUC ranged from \aucRangeAll{} across models and
+seeds. Against its from-scratch control, Ark+ gained \arkSwinDiff{} AUC (seed-averaged, 95\% CI \arkSwinCI{}); the
+four seed pairings gave \arkSwinPairs{}, so the gain is consistent. RAD-DINO had the highest AUC and differed
+consistently from every other model. \nPairsHold{} of the \nPairs{} model pairs differed consistently; the four that did
+not (Ark+ vs.\ Swin V2-B and vs.\ ConvNeXt V2-B, Swin V2-B vs.\ ConvNeXt V2-B, DenseNet-121 vs.\ ConvNeXt V2-B) are not
+ranked.
+
+Pretraining changed the training dynamics most clearly (Fig.~\ref{fig:pair}). After two epochs Ark+ had a validation AUC
+of \arkEpTwo{}, against \swinEpTwo{} for the identical architecture from scratch. Ark+ peaked at epoch \arkBestEpochs{}
+(seed 13/42); the control climbed slowly and peaked at epoch \swinBestEpochs{}. Every pretrained model, medical or ImageNet, peaked by epoch
+\pretrainedBestEpochMax{} (Fig.~\ref{fig:epochs}); only the from-scratch control used most of the 30-epoch budget.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_pair_val_auc.pdf}
+\caption{Validation macro-AUC per epoch for Ark+ and the same architecture trained from scratch. Dots mark the best
+epoch, whose checkpoint was tested.}
+\label{fig:pair}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_best_epochs.pdf}
+\caption{Epoch of best validation AUC for each model and seed (of 30).}
+\label{fig:epochs}
+\end{figure}
+
+
+\input{tables/operating_points}
+
+\subsection{Thresholds and calibration}
+All six models were well calibrated on the test set without any correction (ECE \eceRawRange{},
+Table~\ref{tab:headline}). Temperature scaling fitted on the 234 validation images chose $T$ = \tempRange{} and
+\emph{increased} test ECE to \eceAfterRange{} for every model and seed.
+
+The default threshold was the weak point (Table~\ref{tab:ops}, Fig.~\ref{fig:ops}). At 0.5, mean sensitivity was
+\sensHalfRange{}: the models missed roughly two-thirds or more of the positive findings, while accuracy stayed at
+\accHalfRange{} because negatives dominate. Youden thresholds fitted on validation raised sensitivity to
+\sensYoudenRange{}. The cost is explicit: specificity fell from \specHalfRange{} to \specYoudenRange{}, and PPV to
+\ppvYoudenRange{}, so roughly two of every three positive calls are false alarms. Medical pretraining did not change
+this pattern: Ark+ and RAD-DINO behaved like the ImageNet-pretrained and from-scratch models.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_operating_points.pdf}
+\caption{Mean test sensitivity and specificity at threshold 0.5 (open) and at Youden thresholds fitted on validation
+(filled); one marker per seed.}
+\label{fig:ops}
+\end{figure}
+
+
+\input{tables/class_weighted}
+
+\subsection{Class-weighted loss}
+Class weighting lowered test AUC for every model (Table~\ref{tab:cw}, Fig.~\ref{fig:cw}): by \cwDeltaPretrained{} for
+the five pretrained models and by \cwDeltaSwin{} for the from-scratch control, with every CI excluding zero. It also
+destroyed calibration (ECE \cwEcePlain{} $\to$ \cwEceWeighted{}), as expected when positive terms are up-weighted.
+At the fixed 0.5 threshold, F1 rose from \cwFHalfPlain{} to \cwFHalfWeighted{}, which reproduces the gain reported in
+our earlier abstract for Ark+. However, the plain models with validation-fitted Youden thresholds already reached
+F1 \cwFYoudenPlain{}, and adding class weighting gave \cwFYoudenWeighted{}. The F1 gain therefore comes from moving the
+operating point, which threshold tuning achieves without retraining.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_class_weighted.pdf}
+\caption{Class-weighted vs.\ plain BCE (screening runs). (a) Change in test macro-AUC with 95\% CI. (b) Test ECE of
+the plain (open) and class-weighted (filled) model.}
+\label{fig:cw}
+\end{figure}
+
+
+\section{Discussion}
+\textbf{What pretraining changes.} The matched comparison isolates one clear effect: pretraining shortens the useful
+training budget and raises the final AUC. ImageNet pretraining gave the same early peak, so for training length the
+key factor is pretraining, not \emph{medical} pretraining specifically, which agrees with
+\cite{he2019rethinking,raghu2019transfusion}.
+
+\textbf{What it does not change.} The deployment-level needs were the same for all six models. Each needed a
+validation-fitted threshold to detect most positives, none benefited from temperature scaling, and none benefited from
+class weighting. For a practitioner, the threshold policy matters more than the choice of pretrained backbone: moving
+from 0.5 to a Youden threshold changed sensitivity by about 0.5, whereas the AUC spread across models was about 0.03.
+
+\textbf{Limitations.} (1) Two seeds per headline model and one per class-weighted run: seed-to-seed variability is
+only partly captured, and the CIs reflect test-set sampling only. (2) Thresholds and temperatures were fitted on the
+234-image official validation set, which is small and uses single-crop predictions, whereas test predictions average
+ten crops. (3) Ark+'s supervised pretraining used the full official CheXpert training list, and RAD-DINO lists CheXpert
+among its self-supervised pretraining data, so both had seen images of our test patients before fine-tuning; their
+absolute AUCs may be optimistic. (4) The effective learning rate was constant after epoch 1 (Section III-C), so
+absolute best epochs may differ under a decaying schedule; the comparison between models remains controlled.
+(5) One dataset and one label policy (U-Zeros); no external validation.
+
+\section{Conclusion}
+Under one frozen protocol on CheXpert, large-scale medical pretraining raised AUC over an architecture-matched
+from-scratch control and shortened the training needed to reach peak validation AUC. It did not change how the model
+should be deployed: all six models needed validation-fitted thresholds, were already better calibrated than after
+temperature scaling, and gained nothing from class-weighted loss beyond what threshold tuning gives for free. Future
+work will test asymmetric loss and a larger, patient-disjoint threshold-fitting set.
+
+\section*{Acknowledgment}
+This report is the course version of a study accepted as a poster at SPIE Medical Imaging 2027 (paper 14519-136); its
+use for this project was approved by the instructor. Pei Lin (Michael) Xie, co-author of the SPIE paper, ran the Ark+ fine-tuning. Code, result files and
+instructions to reproduce every table and figure: \url{https://github.com/Kailabas-488/CMPE401-Self-Define-Project}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,50 @@
+{
+ "model": "RadDino",
+ "run": "_protocol1_raddino_screening_run_0",
+ "tier": "screening",
+ "seed": 13,
+ "classes": [
+  "Atelectasis",
+  "Cardiomegaly",
+  "Consolidation",
+  "Edema",
+  "Pleural Effusion"
+ ],
+ "n_val": 234,
+ "n_test": 33055,
+ "amp_dtype": "fp16",
+ "T": 1.6802342307779978,
+ "ECE_before": 0.019984450809823244,
+ "ECE_after": 0.0734335374519626,
+ "thresholds": {
+  "0.5 default": [
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "Youden's J (val-tuned)": [
+   0.0880126953125,
+   0.0321044921875,
+   0.044342041015625,
+   0.1868896484375,
+   0.232666015625
+  ],
+  "F1-optimal (val-tuned)": [
+   0.07489013671875,
+   0.0321044921875,
+   0.090576171875,
+   0.281982421875,
+   0.2314453125
+  ]
+ },
+ "val_macro_auc": 0.8704080296551548,
+ "checkpoint_aucMAX": 0.8704351861406447,
+ "test_pred_md5": "c830a5c1e133219f88497c8e2b4645b7",
+ "gt_md5": "46f65834ed658d708ded4ecc8b5a0c7a",
+ "checkpoint_bytes": 1039395734,
+ "exp_dir": "/content/drive/MyDrive/raddino_chexpert_checkpoints/Models/Classification/CheXpert/_protocol1_raddino_screening",
+ "gpu": "NVIDIA L4",
+ "torch": "2.11.0+cu128"
+}

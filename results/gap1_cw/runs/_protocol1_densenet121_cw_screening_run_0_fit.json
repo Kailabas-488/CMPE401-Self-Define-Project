@@ -1,0 +1,50 @@
+{
+ "model": "DenseNet-121",
+ "run": "_protocol1_densenet121_cw_screening_run_0",
+ "tier": "cw_screening",
+ "seed": 13,
+ "classes": [
+  "Atelectasis",
+  "Cardiomegaly",
+  "Consolidation",
+  "Edema",
+  "Pleural Effusion"
+ ],
+ "n_val": 234,
+ "n_test": 33055,
+ "amp_dtype": "fp16",
+ "T": 0.7127653579939528,
+ "ECE_before": 0.21351350167175948,
+ "ECE_after": 0.19857919689764536,
+ "thresholds": {
+  "0.5 default": [
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "Youden's J (val-tuned)": [
+   0.4658203125,
+   0.23583984375,
+   0.4150390625,
+   0.49658203125,
+   0.323486328125
+  ],
+  "F1-optimal (val-tuned)": [
+   0.46484375,
+   0.23583984375,
+   0.58349609375,
+   0.49658203125,
+   0.338623046875
+  ]
+ },
+ "val_macro_auc": 0.8554481833102981,
+ "checkpoint_aucMAX": 0.8554440573499196,
+ "test_pred_md5": "e639cbb4caddb7f60c58c1bd25378ba7",
+ "gt_md5": "46f65834ed658d708ded4ecc8b5a0c7a",
+ "checkpoint_bytes": 84603362,
+ "exp_dir": "/content/drive/MyDrive/densenet121_chexpert_checkpoints/Models/Classification/CheXpert/_protocol1_densenet121_cw_screening",
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "torch": "2.11.0+cu128"
+}

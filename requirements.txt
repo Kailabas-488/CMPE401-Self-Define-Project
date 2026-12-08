@@ -1,0 +1,5 @@
+# For analysis/make_report_assets.py (rebuilding the report from results/). Tested with Python 3.12.
+numpy>=1.26
+pandas>=2.2
+matplotlib>=3.9
+scikit-learn>=1.5

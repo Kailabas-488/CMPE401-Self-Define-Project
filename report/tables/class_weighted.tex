@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\caption{Class-weighted BCE vs.\ plain BCE (screening runs: 20\% training subset, seed 13; same held-out test set). $\Delta$AUC: class-weighted minus plain, paired patient-level bootstrap 95\% CI (test-set uncertainty only; one training run per arm). F1 is the macro mean over the five findings, at the fixed 0.5 threshold and at the Youden threshold fitted on validation (not available for Ark+, whose screening checkpoints were not re-run on the validation set).}
+\label{tab:cw}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model & AUC plain $\to$ weighted & $\Delta$AUC (95\% CI) & ECE plain $\to$ weighted & F1 @0.5 & F1 @Youden (val) \\
+\midrule
+Ark+ & 0.791 $\to$ 0.782 & $-0.009$ ($-0.011$, $-0.007$) & 0.015 $\to$ 0.216 & 0.321 $\to$ 0.458 & -- \\
+Swin-L (scratch) & 0.736 $\to$ 0.663 & $-0.072$ ($-0.076$, $-0.069$) & 0.027 $\to$ 0.251 & 0.190 $\to$ 0.348 & 0.401 $\to$ 0.359 \\
+Swin V2-B & 0.789 $\to$ 0.776 & $-0.013$ ($-0.015$, $-0.012$) & 0.026 $\to$ 0.228 & 0.304 $\to$ 0.448 & 0.431 $\to$ 0.425 \\
+DenseNet-121 & 0.777 $\to$ 0.769 & $-0.008$ ($-0.011$, $-0.006$) & 0.016 $\to$ 0.213 & 0.313 $\to$ 0.446 & 0.425 $\to$ 0.420 \\
+RAD-DINO & 0.801 $\to$ 0.788 & $-0.014$ ($-0.016$, $-0.011$) & 0.020 $\to$ 0.175 & 0.335 $\to$ 0.473 & 0.440 $\to$ 0.450 \\
+ConvNeXt V2-B & 0.786 $\to$ 0.779 & $-0.007$ ($-0.009$, $-0.005$) & 0.034 $\to$ 0.252 & 0.347 $\to$ 0.438 & 0.431 $\to$ 0.431 \\
+\bottomrule
+\end{tabular}
+\end{table*}

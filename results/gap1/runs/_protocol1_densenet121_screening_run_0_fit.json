@@ -1,0 +1,50 @@
+{
+ "model": "DenseNet-121",
+ "run": "_protocol1_densenet121_screening_run_0",
+ "tier": "screening",
+ "seed": 13,
+ "classes": [
+  "Atelectasis",
+  "Cardiomegaly",
+  "Consolidation",
+  "Edema",
+  "Pleural Effusion"
+ ],
+ "n_val": 234,
+ "n_test": 33055,
+ "amp_dtype": "fp16",
+ "T": 1.5789720916907082,
+ "ECE_before": 0.015856534012001232,
+ "ECE_after": 0.06631479304047247,
+ "thresholds": {
+  "0.5 default": [
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "Youden's J (val-tuned)": [
+   0.126708984375,
+   0.05706787109375,
+   0.056549072265625,
+   0.16748046875,
+   0.195556640625
+  ],
+  "F1-optimal (val-tuned)": [
+   0.1275634765625,
+   0.0784912109375,
+   0.07598876953125,
+   0.294921875,
+   0.307373046875
+  ]
+ },
+ "val_macro_auc": 0.8740365605724442,
+ "checkpoint_aucMAX": 0.874077969425176,
+ "test_pred_md5": "e0ff4244103d46667d678f9b6a82d62d",
+ "gt_md5": "46f65834ed658d708ded4ecc8b5a0c7a",
+ "checkpoint_bytes": 84597887,
+ "exp_dir": "/content/drive/MyDrive/densenet121_chexpert_checkpoints/Models/Classification/CheXpert/_protocol1_densenet121_screening",
+ "gpu": "NVIDIA L4",
+ "torch": "2.11.0+cu128"
+}
