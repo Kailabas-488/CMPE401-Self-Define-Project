@@ -235,8 +235,7 @@ this pattern: Ark+ and RAD-DINO behaved like the ImageNet-pretrained and from-sc
 Class weighting lowered test AUC for every model (Table~\ref{tab:cw}, Fig.~\ref{fig:cw}): by \cwDeltaPretrained{} for
 the five pretrained models and by \cwDeltaSwin{} for the from-scratch control, with every CI excluding zero. It also
 destroyed calibration (ECE \cwEcePlain{} $\to$ \cwEceWeighted{}), as expected when positive terms are up-weighted.
-At the fixed 0.5 threshold, F1 rose from \cwFHalfPlain{} to \cwFHalfWeighted{}, which reproduces the gain reported in
-our earlier abstract for Ark+. However, the plain models with validation-fitted Youden thresholds already reached
+At the fixed 0.5 threshold, F1 rose from \cwFHalfPlain{} to \cwFHalfWeighted{}. However, the plain models with validation-fitted Youden thresholds already reached
 F1 \cwFYoudenPlain{}, and adding class weighting gave \cwFYoudenWeighted{}. The F1 gain therefore comes from moving the
 operating point, which threshold tuning achieves without retraining.
 
