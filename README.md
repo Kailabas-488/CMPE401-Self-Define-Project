@@ -1,8 +1,8 @@
 # Does Medical Pretraining Change What a Chest X-Ray Classifier Needs?
 
-**A controlled six-model study on CheXpert.** CMPE 401 self-defined project, Yi-An (Ian) Su, School of Engineering, The University of British Columbia, Okanagan.
+**A controlled six-model study on CheXpert.** CMPE 401 self-defined project, Yi-An Su, School of Engineering, The University of British Columbia, Okanagan.
 
-📄 **Report:** [`report/main.pdf`](report/main.pdf) (IEEE conference format) · 🎬 **Video:** *link added after recording*
+📄 **Report:** [`report/CMPE401_Report.pdf`](report/CMPE401_Report.pdf) (IEEE conference format) · 🎬 **Video:** *link added after recording*
 
 Chest X-ray classifiers are usually ranked by AUC. AUC does not tell you:
 - how long a model needs to train,
@@ -59,7 +59,7 @@ All ranges are min–max over the two training seeds (13 and 42) unless stated o
 ## Repository layout
 
 ```
-report/              The report: main.pdf, LaTeX source, generated tables/, figures/, numbers.tex
+report/              The report: CMPE401_Report.pdf, LaTeX source, generated tables/, figures/, numbers.tex
 analysis/
   make_report_assets.py   Builds every report table, figure and in-text number from results/
   study/                  The study's analysis scripts (bootstrap CIs, operating points, class-weighted
